@@ -1,4 +1,4 @@
-﻿from app.security.permissions import UserRole
+﻿from app.security.permissions import UserRole, AccessLevel, can_access
 from app.retrieval.evidence_retrieval import EvidenceRetriever
 from app.graph.traversal import GraphTraversal
 
@@ -69,3 +69,17 @@ def test_graph_rbac(graph):
     )
 
     print("PASS: Incident responder can traverse restricted nodes")
+
+
+
+def test_permission_policy():
+    assert can_access(UserRole.EMPLOYEE, AccessLevel.PUBLIC)
+    assert can_access(UserRole.EMPLOYEE, AccessLevel.INTERNAL)
+    assert not can_access(UserRole.EMPLOYEE, AccessLevel.RESTRICTED)
+    assert can_access(UserRole.INCIDENT_RESPONDER, AccessLevel.RESTRICTED)
+
+
+def test_permission_policy_rejects_invalid_inputs():
+    assert can_access("invalid_role", AccessLevel.PUBLIC) is False
+    assert can_access(UserRole.EMPLOYEE, "invalid_level") is False
+    assert can_access(None, None) is False

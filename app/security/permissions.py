@@ -1,4 +1,4 @@
-from enum import Enum
+﻿from enum import Enum
 
 
 class UserRole(str, Enum):
@@ -26,4 +26,10 @@ ROLE_ACCESS = {
 
 
 def can_access(role: UserRole, access_level: AccessLevel) -> bool:
-    return access_level in ROLE_ACCESS[role]
+    if not isinstance(role, UserRole):
+        return False
+
+    if not isinstance(access_level, AccessLevel):
+        return False
+
+    return access_level in ROLE_ACCESS.get(role, set())
