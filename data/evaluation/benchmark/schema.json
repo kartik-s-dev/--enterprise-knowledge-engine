@@ -1,0 +1,70 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Enterprise Knowledge Engine Evaluation Benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question_id",
+    "split",
+    "query",
+    "role",
+    "question_type",
+    "expected_answer",
+    "relevant_docs",
+    "expected_entities",
+    "answerable",
+    "expected_abstention"
+  ],
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "pattern": "^(DEV|TEST)-[0-9]{3}$"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["development", "test"]
+    },
+    "query": {
+      "type": "string",
+      "minLength": 5
+    },
+    "role": {
+      "type": "string",
+      "enum": ["employee", "incident_responder"]
+    },
+    "question_type": {
+      "type": "string",
+      "enum": [
+        "single_hop_incident",
+        "ownership",
+        "dependency",
+        "multi_hop",
+        "unanswerable",
+        "access_control"
+      ]
+    },
+    "expected_answer": {
+      "type": "string"
+    },
+    "relevant_docs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "expected_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "answerable": {
+      "type": "boolean"
+    },
+    "expected_abstention": {
+      "type": "boolean"
+    }
+  }
+}

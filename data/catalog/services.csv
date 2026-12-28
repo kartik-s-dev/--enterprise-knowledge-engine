@@ -1,0 +1,26 @@
+service_id,service_name,description,owner_team_id,dependencies,access_level,criticality
+SVC-001,API Gateway,Routes incoming enterprise API requests,TEAM-001,SVC-002;SVC-003,internal,critical
+SVC-002,Identity Service,Manages user identity and authentication,TEAM-003,,internal,critical
+SVC-003,Token Service,Issues and validates authentication tokens,TEAM-003,SVC-002,internal,high
+SVC-004,Customer Profile Service,Maintains customer profile information,TEAM-005,SVC-002,internal,high
+SVC-005,Payment Orchestrator,Coordinates payment transactions,TEAM-002,SVC-006;SVC-007;SVC-015,restricted,critical
+SVC-006,Payment Ledger,Maintains financial transaction records,TEAM-002,,restricted,critical
+SVC-007,Payment Processor,Processes external payment requests,TEAM-002,SVC-006,restricted,critical
+SVC-008,Notification Service,Delivers customer notifications,TEAM-005,SVC-018,internal,medium
+SVC-009,Order Service,Manages customer orders,TEAM-005,SVC-004;SVC-010;SVC-013,internal,critical
+SVC-010,Inventory Service,Tracks product inventory and availability,TEAM-005,,internal,high
+SVC-011,Product Catalog Service,Maintains product information,TEAM-005,,public,medium
+SVC-012,Search Service,Provides product and content search,TEAM-005,SVC-011,public,medium
+SVC-013,Checkout Service,Coordinates customer checkout workflows,TEAM-005,SVC-001;SVC-014;SVC-005,internal,critical
+SVC-014,Pricing Service,Calculates product prices and discounts,TEAM-005,SVC-011,internal,high
+SVC-015,Fraud Detection Service,Identifies potentially fraudulent transactions,TEAM-002,SVC-016,restricted,critical
+SVC-016,Risk Scoring Service,Calculates transaction risk scores,TEAM-002,,restricted,high
+SVC-017,Data Ingestion Service,Collects enterprise operational data,TEAM-004,SVC-018,internal,high
+SVC-018,Event Bus,Transports events between enterprise services,TEAM-001,,internal,critical
+SVC-019,Analytics Service,Produces operational analytics,TEAM-004,SVC-017,internal,medium
+SVC-020,Monitoring Service,Collects service health and performance metrics,TEAM-001,SVC-018,internal,critical
+SVC-021,Configuration Service,Manages application configuration,TEAM-001,,internal,high
+SVC-022,Secrets Management Service,Manages application credentials and secrets,TEAM-003,,restricted,critical
+SVC-023,Deployment Service,Automates application deployment workflows,TEAM-001,SVC-021;SVC-022,internal,high
+SVC-024,Audit Logging Service,Records security and operational audit events,TEAM-006,SVC-018,restricted,high
+SVC-025,Incident Management Service,Coordinates incident tracking and response,TEAM-006,SVC-020;SVC-024,restricted,critical

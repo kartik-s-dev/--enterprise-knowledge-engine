@@ -1,0 +1,7 @@
+team_id,team_name,description,access_level
+TEAM-001,Platform Engineering,Manages infrastructure and deployment platforms,internal
+TEAM-002,Payments Engineering,Develops and maintains payment processing systems,internal
+TEAM-003,Identity and Access,Manages authentication and authorization systems,internal
+TEAM-004,Data Engineering,Maintains data pipelines and analytics infrastructure,internal
+TEAM-005,Application Engineering,Develops customer-facing application services,internal
+TEAM-006,Security Operations,Handles security monitoring and incident response,restricted
